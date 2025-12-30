@@ -1,0 +1,404 @@
+/*Dia 9*/
+.fondo {
+    padding: 5%;
+    background: #00244b;
+    height: 200px;
+    color: white;
+}
+
+.contenedor_nieve{
+    width: 100%;
+    height: 100%;
+}
+
+.nieve {
+    position: absolute;
+    top: 10px;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%; /*borde de los copos, para que sean circulares*/
+    opacity: 0.8;
+    animation: fall linear infinite; /*tipo de animacion*/
+}
+
+@keyframes fall {/* Animación de caída */
+    0% {
+        transform: translateY(80px);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(385px);
+        opacity: 0.3;
+    }
+}
+
+
+/* Dia 10 */
+.contenedor_dia10{
+    position: relative;
+    background-color: brown;
+    width: 100px;
+    border: 3px solid rgb(255, 166, 0);
+}
+
+.regalo img {
+    position: absolute;
+    top: -20px;
+    left: 80%;
+    width: 30px;
+}
+
+
+/* Dia 11 */
+.contenedor_imagenes_dia11{
+    display: grid; /*para poder usar filas y columnas, y no solamente una de estas */
+    grid-template-columns: repeat(3, 0.1fr);
+    grid-template-rows: repeat(2, 1fr);
+}
+
+.imagenes {
+    display: flex; /*para convertir el contenedor en flexible y poder alinear los elementos de dentro*/
+    justify-content: center;
+    align-items: center;
+    border: 5px solid #17085e;
+}
+
+
+/*Dia 12*/
+.menu {
+    width: 100%;
+    background: #239347;
+    padding: 10px 1; /*primer 10px es para arriba y abajo, y el 1 para izquierda y derecha*/
+}
+
+.menu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none; /*para quitar los puntos de la lista*/
+    display: flex;
+    justify-content: space-around; /* reparte las opciones */
+    align-items: center;
+}
+
+.menu li {
+    color: white;
+    font-size: 16px;
+    padding: 10px 20px;
+    cursor: pointer; /*cuando el cursor está arriba de alguna palabra, se pone para poder pinchar en ella*/
+}
+
+.menu li:hover { /*para que al estar con el puntero encima de la palabra se resalte*/
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 5px;
+    transform: scale(1.05); /*aumenta un poco de tamaño la palabra cuando estás con el cursor arriba*/
+}
+
+
+/*Dia 13*/
+.postal{
+    background-color: #ffbb00;
+    text-align: center;
+    padding: 20px;
+}
+.postal p{
+    color: white;
+}
+
+@media (max-width: 600px) { /*cuando la pantalla es menor o igual a 600px se cambia de color*/
+    .postal {
+        background-color: #a15aff;
+    }
+}
+
+
+/*Dia 14*/
+:root{
+    --color-fondo: #ffffff;
+    --color-borde: #ed5e3d;
+    --color-boton: #d4311f;
+    --color-boton-hover: #40c912;
+}
+
+.tarjeta{
+    width: 150px;
+    height: 70px;
+    display: flex;
+    justify-content: center; /* centra verticalmente */
+    align-items: center;     /* centra horizontalmente */
+    background: var(--color-fondo);
+    border: 2px solid var(--color-borde);
+}
+
+.boton{
+    background: var(--color-boton);
+    color: white;
+    cursor: pointer; /*para que sea un boton y se pueda pulsar*/
+}
+
+.boton:hover { /*cuando se coloca el cursor encima de este elemento, se activan los estilos que haya dentro de este*/
+    background: var(--color-boton-hover);
+}
+
+
+/*Dia 15*/
+.tarjeta_desplegable{
+    background-color: rgb(255, 136, 0);
+    width: 50px;
+    height: 100px;
+}
+
+.texto{
+    padding: 20px;
+    text-align:center;
+}
+
+.primero{
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.segundo{
+    display: flex;
+    align-items: center;
+    background-color: red;
+    color: white;
+    height: 50px;
+}
+
+.tarjeta_desplegable:hover{
+    width: 300px;
+    height: 100px;
+    transition: width 0.3s ease-in-out, height 0.3s ease-in-out; /*transicion suave de tamaño*/
+}
+
+
+/*Dia 16*/
+table{
+    border-collapse: collapse;
+    border: 1px solid;
+    width: 100%;
+}
+
+th, td{
+    padding: 10px;
+    text-align: left;
+}
+
+thead{
+    background-color: #239347;
+}
+
+tr{
+    border: 1px solid;
+}
+
+td{
+    border: 1px solid;
+}
+
+th{
+    border: 1px solid;
+}
+
+tbody tr:nth-child(even){
+    background-color: rgb(182, 182, 182);
+}
+tbody tr:nth-child(odd){
+    background-color: rgb(255, 255, 255);
+}
+
+
+/*Dia 17*/
+.copo {
+    position: relative;
+    width: 40px;
+    height: 4px;
+    background: #001a66;
+}
+
+.copo::before, .copo::after {
+    content: ""; /*para que aparezcan las barras secundarias*/
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 4px;
+    background: #001a66;
+    transform: translate(-50%, -50%) rotate(40deg); /*con translate las barras quedan centradas en el mismo punto que la principal*/
+}
+
+.copo::after {
+    transform: translate(-50%, -50%) rotate(-40deg);
+}
+
+/*Dia 18*/
+.filtro-dia-18 {
+    width: 200px;
+    filter: grayscale(100%) blur(2px);
+    transition: filter 0.4s;
+}
+
+/*Efecto al pasar el cursor */
+.filtro-dia-18:hover {
+    filter: grayscale(0%) blur(0);
+}
+
+/*Dia 19*/
+.galeria {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 15px;
+    max-width: 600px;
+}
+
+/* Todas las imágenes */
+.galeria img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+/* Imagen grande */
+.grande {
+    grid-column: 1 / 2;
+    grid-row: 1 / 3; /* ocupa dos filas */
+}
+
+/* Imagen de abajo */
+.abajo {
+    grid-column: 1 / 3;
+    width: 150px;
+    justify-self: center;
+}
+
+/*Dia 20*/
+.scroll-noel {
+    width: 250px;
+    height: 150px;
+    background: red;
+    color: white;
+    padding: 10px;
+    overflow: auto; /* CLAVE DEL EJERCICIO */
+    border: 3px solid darkred;
+}
+
+/*Dia 21*/
+.bola {
+    width: 100px;
+    transition: transform 0.5s;
+}
+
+.bola:hover {
+    transform: rotate(360deg) scale(1.3);
+}
+
+/*Dia 22*/
+.form-deseos input {
+    width: 300px;
+    padding: 8px;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+
+.form-deseos input:focus {
+    border-color: rgb(62, 224, 30);
+    background: #fff0f0;
+}
+
+/*Dia 23*/
+.parallax {
+    background-image: url("Imagenes/Dia 23/imagen\ fondo.jpg");
+    background-size: cover;
+
+
+    background-attachment: fixed; /*Imagen fija*/
+
+    min-height: 30vh;
+}
+
+.texto {
+
+    color: white;
+
+}
+
+/*Dia 25*/
+fecha {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.navidad {
+    font-size: 48px;
+    font-weight: bold;
+    color: #d32f2f;
+    text-shadow:
+        2px 2px 0 #2e7d32,
+        4px 4px 0 #fbc02d;
+    margin-bottom: 10px;
+}
+
+
+/* Mensaje oculto */
+.oculto {
+    font-size: 16px;
+    color: #000;
+    opacity: 0; /* invisible */
+    transition: opacity 0.4s ease; /* animación suave */
+}
+
+/* Al pasar el ratón */
+.oculto:hover {
+    opacity: 1; /* visible */
+}
+
+/*Dia 26*/
+.nav-fijo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #2e7d32;
+    color: white;
+    padding: 15px;
+    text-align: center;
+
+}
+
+
+
+/*Dia 27*/
+/* Validación HTML5 */
+input:invalid {
+    border-color: red;
+    background-color: #ffe6e6;
+}
+
+button {
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+/*Dia 28*/
+.portada {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas */
+}
+
+/* Tarjetas */
+.tarjeta {
+    background-color: #3498db;
+    color: white;
+    padding: 50px;
+    text-align: center;
+}
+
+/* ===== Media Query para móvil ===== */
+@media (max-width: 768px) {
+    .portada {
+        grid-template-columns: 1fr; /* 1 columna */
+    }
+}
